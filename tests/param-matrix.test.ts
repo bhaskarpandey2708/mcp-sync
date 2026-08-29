@@ -21,6 +21,7 @@ import {
   restoreBackup,
 } from "../src/core.js";
 import {
+  appDataDir,
   denormalizeEntry,
   normalizeEntry,
   parseServers,
@@ -60,8 +61,7 @@ function run(argv: string[]): { code: number; out: string; err: string } {
 }
 
 function dataDir(): string {
-  // Match clients.ts appDataDir for darwin when HOME is overridden.
-  return join(home, "Library", "Application Support");
+  return appDataDir(home);
 }
 
 function writeClient(

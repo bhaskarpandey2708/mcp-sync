@@ -33,8 +33,10 @@ export interface ClientDef {
   name: string;
   /** Absolute path to the client's MCP config file. */
   configPath: string;
-  /** Top-level JSON key that holds the server map ("mcpServers" or "servers"). */
+  /** Top-level section that holds the server map. */
   serversKey: string;
+  /** Config file format. JSON is the default. */
+  format?: "json" | "toml";
   /**
    * "plain"  – entries look like { command, args, env } / { url }
    * "typed"  – entries carry an explicit "type" field (VS Code, Claude Code)

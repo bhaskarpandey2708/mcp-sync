@@ -46,13 +46,14 @@ MCP clients
 |---|---|
 | Claude Desktop | `~/Library/Application Support/Claude/claude_desktop_config.json` (per-OS) |
 | Claude Code | `~/.claude.json` |
+| Codex CLI | `~/.codex/config.toml` |
 | Cursor | `~/.cursor/mcp.json` |
 | VS Code | `~/Library/Application Support/Code/User/mcp.json` (per-OS) |
 | Windsurf | `~/.codeium/windsurf/mcp_config.json` |
 | Gemini CLI | `~/.gemini/settings.json` |
 | GitHub Copilot CLI | `~/.copilot/mcp-config.json` |
 
-Coming soon (PRs welcome — these are [good first issues](../../issues)): OpenAI Codex CLI (TOML), Zed, Cline, JetBrains.
+Coming soon (PRs welcome — these are [good first issues](../../issues)): Zed, Cline, JetBrains.
 
 ## Install
 

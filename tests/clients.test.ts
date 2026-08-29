@@ -170,6 +170,57 @@ describe("parseServers / renderDoc round-trip", () => {
     expect(out.mcpServers.fs).toEqual(original.mcpServers.fs);
     expect(out.mcpServers.api).toEqual(original.mcpServers.api);
   });
+
+  it("reads and rewrites Codex CLI TOML without touching unrelated settings", () => {
+    const def: ClientDef = {
+      ...plainDef,
+      id: "codex-cli",
+      name: "Codex CLI",
+      configPath: "/tmp/config.toml",
+      serversKey: "mcp_servers",
+      format: "toml",
+    };
+    const raw = [
+      'model = "gpt-5"',
+      "",
+      "[mcp_servers.filesystem]",
+      'command = "npx"',
+      'args = ["-y", "@modelcontextprotocol/server-filesystem", "/tmp"]',
+      'env = { NODE_ENV = "test" }',
+      "startup_timeout_ms = 20000",
+      "",
+      "[profiles.dev]",
+      'approval_policy = "never"',
+      "",
+    ].join("\n");
+
+    const { servers } = parseServers(raw, def);
+    expect(servers.filesystem).toEqual({
+      type: "stdio",
+      command: "npx",
+      args: ["-y", "@modelcontextprotocol/server-filesystem", "/tmp"],
+      env: { NODE_ENV: "test" },
+      extra: { startup_timeout_ms: 20000 },
+    });
+
+    const out = renderDoc(raw, def, {
+      github: {
+        type: "stdio",
+        command: "npx",
+        args: ["-y", "@modelcontextprotocol/server-github"],
+        env: { GITHUB_TOKEN: "redacted" },
+      },
+    });
+    expect(out).toContain('model = "gpt-5"');
+    expect(out).toContain("[profiles.dev]");
+    expect(out).toContain("[mcp_servers.github]");
+    expect(out).toContain('command = "npx"');
+    expect(out).toContain(
+      'args = ["-y", "@modelcontextprotocol/server-github"]',
+    );
+    expect(out).toContain('env = { GITHUB_TOKEN = "redacted" }');
+    expect(out).not.toContain("[mcp_servers.filesystem]");
+  });
 });
 
 describe("getClients", () => {
@@ -177,9 +228,13 @@ describe("getClients", () => {
     const clients = getClients("/fake/home", "/fake/data");
     const byId = Object.fromEntries(clients.map((c) => [c.id, c]));
     expect(byId["claude-code"]!.configPath).toBe(join("/fake/home", ".claude.json"));
+    expect(byId["codex-cli"]!.configPath).toBe(
+      join("/fake/home", ".codex", "config.toml"),
+    );
+    expect(byId["codex-cli"]!.format).toBe("toml");
     expect(byId["claude-desktop"]!.configPath).toContain(join("/fake/data", "Claude"));
     expect(byId["cursor"]!.configPath).toBe(join("/fake/home", ".cursor", "mcp.json"));
-    expect(clients.length).toBeGreaterThanOrEqual(7);
+    expect(clients.length).toBeGreaterThanOrEqual(8);
   });
 
   it("claude-desktop and windsurf are stdio-only", () => {
