@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add Codex CLI support via `~/.codex/config.toml`, preserving unrelated TOML settings while syncing `[mcp_servers.<id>]` tables.
+
 ## 0.2.0 (2026-07-10)
 
 Hardening release — foundation for automation without data loss.

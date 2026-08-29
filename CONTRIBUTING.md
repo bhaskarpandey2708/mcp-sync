@@ -20,7 +20,7 @@ Most JSON-based clients need only:
 2. A test in `tests/clients.test.ts` with a realistic config fixture.
 3. A row in the README's supported-clients table.
 
-Clients with non-JSON configs (e.g. Codex CLI's TOML) need a format adapter — open an issue first so we can agree on the approach.
+Clients with non-JSON configs need a format adapter — open an issue first so we can agree on the approach.
 
 ## Guidelines
 
